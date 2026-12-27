@@ -1,0 +1,12 @@
+rules_version = '2';
+// Thay hai địa chỉ mẫu rồi dán vào Firebase Console > Firestore > Rules.
+// Đừng lưu Gmail thật vào file này, vì mã nguồn trên GitHub là công khai.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['gmail-thu-nhat@gmail.com', 'gmail-thu-hai@gmail.com'];
+    }
+  }
+}
